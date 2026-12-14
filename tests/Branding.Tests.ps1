@@ -78,6 +78,30 @@ Describe 'Set-AdfsBrandingTheme' {
         Should -Invoke Set-AdfsWebConfig -Times 0
     }
 
+    It 'resolves and applies the combined Server 2022 theme without activating or changing source assets' {
+        $themeRoot = Join-Path $PSScriptRoot '..\CombinedADFSBranding2022'
+        & $script:themeScript -Action Create -Name Combined2022 -ManifestPath (Join-Path $themeRoot 'branding.psd1')
+        Should -Invoke Set-AdfsWebTheme -Times 1 -Exactly -ParameterFilter {
+            $TargetName -eq 'Combined2022' -and
+            $RTLStyleSheetPath -eq (Join-Path (Get-Item $themeRoot).FullName 'css\style.rtl.css') -and
+            $OnLoadScriptPath -eq (Join-Path (Get-Item $themeRoot).FullName 'script\onload.js') -and
+            $AdditionalFileResource.Count -eq 5
+        }
+        Should -Invoke Set-AdfsWebConfig -Times 0
+
+        foreach ($file in @('css\style.css', 'css\style.rtl.css', 'illustration\illustration.png')) {
+            (Get-FileHash (Join-Path $themeRoot $file)).Hash |
+                Should -Be (Get-FileHash (Join-Path $PSScriptRoot "..\ExportedADFSTheme\$file")).Hash
+        }
+        foreach ($file in @('images\idp\idp.png', 'images\idp\localsts.png', 'images\Dept-Of-Defense-Logo.jpg')) {
+            (Get-FileHash (Join-Path $themeRoot $file)).Hash |
+                Should -Be (Get-FileHash (Join-Path $PSScriptRoot "..\OldAdfsCustomBranding\$file")).Hash
+        }
+        $baseScript = Get-Content (Join-Path $PSScriptRoot '..\ExportedADFSTheme\script\onload.js') -Raw
+        (Get-Content (Join-Path $themeRoot 'script\onload.js') -Raw).StartsWith($baseScript.TrimEnd()) |
+            Should -BeTrue
+    }
+
     It 'clones a specified existing source theme' {
         & $script:themeScript -Action Create -Name Custom -SourceName Existing
         Should -Invoke New-AdfsWebTheme -Times 1 -Exactly -ParameterFilter { $Name -eq 'Custom' -and $SourceName -eq 'Existing' }

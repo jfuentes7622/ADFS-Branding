@@ -1,0 +1,187 @@
+html.customBranding2022,
+.customBranding2022 body {
+    min-width: 260px;
+}
+
+.customBranding2022 #fullPage {
+    display: flex;
+    min-height: 100%;
+    height: auto;
+}
+
+.customBranding2022 #brandingWrapper {
+    display: flex;
+    flex: 1 1 0;
+    height: auto;
+    min-width: 0;
+    background-color: #ffffff;
+}
+
+.customBranding2022 #branding {
+    display: none;
+}
+
+.customBranding2022 #contentWrapper {
+    float: none;
+    flex: 0 0 500px;
+    width: 500px;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+}
+
+.customBranding2022 #content {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0 50px;
+}
+
+.customBranding2022 #header,
+.customBranding2022 #workArea {
+    width: 100%;
+}
+
+.customBranding2022 #header img {
+    display: block;
+    max-height: 100px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.customBranding2022 #dodWarning {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 40px 30px;
+    align-self: center;
+    line-height: 1.5;
+}
+
+.customBranding2022 .dodLogo {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 24px;
+}
+
+.customBranding2022 .dodWarningContents {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.customBranding2022 #dodWarningHeading {
+    font-weight: 600;
+}
+
+.customBranding2022 #dodWarning p,
+.customBranding2022 #dodWarning li {
+    margin-bottom: 12px;
+}
+
+.customBranding2022 button,
+.customBranding2022 [role="button"],
+.customBranding2022 span.submit,
+.customBranding2022 .idp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-sizing: border-box;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.customBranding2022 input[type="submit"],
+.customBranding2022 input[type="button"],
+.customBranding2022 input[type="reset"],
+.customBranding2022 span.submit {
+    box-sizing: border-box;
+    min-height: 32px;
+    height: auto;
+    padding: 6px 20px;
+    line-height: normal;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.customBranding2022 .idp {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 240px);
+    min-height: 64px;
+    height: auto;
+    width: 100%;
+}
+
+.customBranding2022 .idp .largeIcon {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.customBranding2022 .idp .float,
+.customBranding2022 .idp .floatReverse {
+    float: none;
+}
+
+.customBranding2022 .idp .largeTextNoWrap {
+    display: block;
+    height: auto;
+    white-space: normal;
+}
+
+.customBranding2022 .idp .idpDescription {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    font-weight: 600;
+    text-align: start;
+}
+
+.customBranding2022 .idp .indent,
+.customBranding2022 .idp .indentNonCollapsible {
+    margin: 0;
+    padding: 0;
+}
+
+.customBranding2022 .idp .smallIcon {
+    padding: 0;
+}
+
+@media only screen and (max-width: 1000px) {
+    .customBranding2022 #fullPage {
+        flex-direction: column;
+    }
+
+    .customBranding2022 #brandingWrapper,
+    .customBranding2022 #contentWrapper {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .customBranding2022 #content {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 0 25px;
+    }
+
+    .customBranding2022 #header {
+        padding-top: 24px;
+        margin: 0 0 30px;
+    }
+
+    .customBranding2022 #footer {
+        box-sizing: border-box;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 10px 25px;
+    }
+}
+
+@media (forced-colors: active) {
+    .customBranding2022 #brandingWrapper {
+        background-color: Canvas;
+        color: CanvasText;
+    }
+}

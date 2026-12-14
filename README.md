@@ -93,6 +93,78 @@ Set-AdfsGlobalWebContent -CompanyName 'Contoso'
 Relying-party claims-provider selection and intranet authentication settings are
 also separate from branding and are not changed by these scripts.
 
+## Combined Server 2022 Branding
+
+`CombinedADFSBranding2022` combines the unchanged exported Server 2022 base
+stylesheets and browser workarounds with the legacy DoD logo, warning text,
+AFCENT header logo, and claims-provider images. The original source folders
+are unchanged. Custom layout rules live in `css\branding.css`; the custom code
+is appended to `script\onload.js`. The warning remains visible above the sign-in
+area on narrow screens, rather than disappearing with the default illustration.
+The authentication forms, handlers, and claims-provider selection are not replaced.
+
+### Preview
+
+These screenshots show the local preview fixture, not a live AD FS server.
+The fixture displays provider selection only, with centered logos and matching
+icon/text columns for both providers. It does not add username/password fields.
+Actual authentication methods remain controlled by AD FS and the selected
+claims provider, not the branding.
+
+#### Desktop Layout
+
+![Desktop preview showing the DoD warning beside the AFCENT sign-in area and custom claims-provider icons.](docs/images/branding-desktop.png)
+
+#### Mobile Layout
+
+The warning stays visible above the sign-in area on narrow screens.
+
+<img src="docs/images/branding-mobile.png" alt="Mobile preview showing the DoD warning above the AFCENT sign-in area and custom claims-provider icons." width="390">
+
+### Deployment
+
+Run from the repository root in an elevated Windows PowerShell session on the
+AD FS server, after backing up:
+
+```powershell
+.\scripts\Set-AdfsBrandingTheme.ps1 -Action Create -Name AFCENT-Custom-2022 `
+    -ManifestPath .\CombinedADFSBranding2022\branding.psd1 -WhatIf
+
+# Create without activating; test in a staging farm first.
+.\scripts\Set-AdfsBrandingTheme.ps1 -Action Create -Name AFCENT-Custom-2022 `
+    -ManifestPath .\CombinedADFSBranding2022\branding.psd1
+
+# Activate only when ready.
+.\scripts\Set-AdfsBrandingTheme.ps1 -Action Update -Name AFCENT-Custom-2022 -Activate
+
+# Roll back to the previously active theme (record its name before deploying).
+Set-AdfsWebConfig -ActiveThemeName '<previous-theme-name>'
+```
+
+### Migration Issues And Checks
+
+- Do not run the old `ADFSPSExecute.ps1`: it activates and then immediately
+  reverts the theme, and includes farm-wide text, links, relying-party, and
+  intranet-authentication changes. None are applied by the combined manifest.
+- Legacy jQuery/Bootstrap are not needed and are not imported. Native JavaScript
+  avoids their load-order race and the old `this.URL` failure.
+- The legacy warning body is preserved, not certified as current approved DoD
+  wording. Have the responsible authority review it before deployment. This
+  remains an informational warning, not a new acknowledgment/consent gate.
+- Classification banners were disabled in the legacy configuration and remain
+  disabled. Their copied image files are retained for reference but not imported.
+- Claims-provider icons use the old `idp.png` and `localsts.png`; the exported
+  `otherorganizations.png` is retained. Verify each provider's actual resource URI
+  on the farm; provider-specific resources may need additional manifest entries.
+- The legacy AFCENT header logo exceeds the base stylesheet's recommended
+  10 kB logo size. It is retained for fidelity and visually constrained; consider
+  an approved optimized image before production.
+- Both LTR and RTL exports use the shared custom layout. The English warning
+  explicitly stays LTR. Verify RTL/localized pages if used.
+- Validate real Server 2022 HRD, forms authentication, MFA, password change,
+  error pages, keyboard focus, high contrast, and mobile layouts before activation.
+  A local fixture cannot validate actual AD FS markup or authentication behavior.
+
 ## Tests
 
 With Pester 5 installed, run `Invoke-Pester -Path .\tests\Branding.Tests.ps1`.

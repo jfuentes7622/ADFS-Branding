@@ -7,6 +7,8 @@ html.customBranding2022,
     display: flex;
     min-height: 100%;
     height: auto;
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)),
+        url('/adfs/portal/illustration/background.jpg') center top / cover no-repeat;
 }
 
 .customBranding2022 #brandingWrapper {
@@ -14,7 +16,7 @@ html.customBranding2022,
     flex: 1 1 0;
     height: auto;
     min-width: 0;
-    background-color: #ffffff;
+    background-color: transparent;
 }
 
 .customBranding2022 #branding {
@@ -22,18 +24,24 @@ html.customBranding2022,
 }
 
 .customBranding2022 #contentWrapper {
+    box-sizing: border-box;
     float: none;
-    flex: 0 0 500px;
-    width: 500px;
+    flex: 0 0 26%;
+    width: 26%;
+    min-width: 290px;
+    max-width: 420px;
+    min-height: calc(100vh - 64px);
     height: auto;
-    margin: 0;
+    margin: 32px 8px 32px 0;
+    border: 2px solid #0000ff;
+    background-color: rgba(255, 255, 255, 0.94);
     overflow: visible;
 }
 
 .customBranding2022 #content {
     box-sizing: border-box;
     width: 100%;
-    padding: 0 50px;
+    padding: 0 26px;
 }
 
 .customBranding2022 #header,
@@ -41,41 +49,75 @@ html.customBranding2022,
     width: 100%;
 }
 
+.customBranding2022 .fullWidth,
+.customBranding2022 .fullWidthIndent,
+.customBranding2022 input.text {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
 .customBranding2022 #header img {
     display: block;
-    max-height: 100px;
+    width: clamp(180px, 16vw, 240px);
+    max-height: 240px;
     margin: 0 auto;
     object-fit: contain;
 }
 
-.customBranding2022 #dodWarning {
+.customBranding2022 #header {
+    padding-top: 48px;
+    margin-bottom: 40px;
+    min-height: 0;
+}
+
+.customBranding2022 #footer {
     box-sizing: border-box;
     width: 100%;
-    padding: 40px 30px;
-    align-self: center;
-    line-height: 1.5;
+    height: auto;
+    padding: 10px 26px;
+}
+
+.customBranding2022 #dodWarning {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: clamp(180px, 16vw, 240px) minmax(0, 1fr);
+    align-content: start;
+    gap: 32px;
+    width: 100%;
+    padding: 96px 24px 40px;
+    font-size: 12px;
+    line-height: 1.4;
 }
 
 .customBranding2022 .dodLogo {
     display: block;
-    width: 180px;
+    width: 100%;
     max-width: 100%;
     height: auto;
-    margin: 0 auto 24px;
+    border-radius: 50%;
 }
 
 .customBranding2022 .dodWarningContents {
     max-width: 850px;
-    margin: 0 auto;
+    margin: 140px 0 0;
 }
 
 .customBranding2022 #dodWarningHeading {
+    margin-bottom: 8px;
+    font-size: 18px;
     font-weight: 600;
 }
 
-.customBranding2022 #dodWarning p,
+.customBranding2022 #dodWarning p {
+    margin-bottom: 8px;
+}
+
+.customBranding2022 #dodWarning ul {
+    padding-left: 14px;
+}
+
 .customBranding2022 #dodWarning li {
-    margin-bottom: 12px;
+    margin-bottom: 2px;
 }
 
 .customBranding2022 button,
@@ -106,7 +148,7 @@ html.customBranding2022,
 
 .customBranding2022 .idp {
     display: grid;
-    grid-template-columns: 48px minmax(0, 240px);
+    grid-template-columns: 40px minmax(0, 240px);
     min-height: 64px;
     height: auto;
     width: 100%;
@@ -114,8 +156,8 @@ html.customBranding2022,
 
 .customBranding2022 .idp .largeIcon {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
 }
 
@@ -148,7 +190,7 @@ html.customBranding2022,
     padding: 0;
 }
 
-@media only screen and (max-width: 1000px) {
+@media only screen and (max-width: 1100px) {
     .customBranding2022 #fullPage {
         flex-direction: column;
     }
@@ -157,6 +199,30 @@ html.customBranding2022,
     .customBranding2022 #contentWrapper {
         flex: 0 0 auto;
         width: 100%;
+        min-width: 0;
+        max-width: none;
+    }
+
+    .customBranding2022 #contentWrapper {
+        width: calc(100% - 32px);
+        min-height: 0;
+        margin: 0 16px 24px;
+    }
+
+    .customBranding2022 #dodWarning {
+        display: block;
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 32px 24px;
+    }
+
+    .customBranding2022 .dodLogo {
+        width: 180px;
+        margin: 0 0 24px;
+    }
+
+    .customBranding2022 .dodWarningContents {
+        margin: 0;
     }
 
     .customBranding2022 #content {
@@ -180,8 +246,14 @@ html.customBranding2022,
 }
 
 @media (forced-colors: active) {
+    .customBranding2022 #fullPage {
+        background: Canvas;
+    }
+
+    .customBranding2022 #contentWrapper,
     .customBranding2022 #brandingWrapper {
         background-color: Canvas;
         color: CanvasText;
+        border-color: CanvasText;
     }
 }
